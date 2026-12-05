@@ -74,4 +74,4 @@ PAGE_URL=https://<project>.pages.dev/ node walk/live.mjs   # the same checks on 
 
 ## About this starter
 
-OnlyWorlds made this starter for its workshops and anyone else building on world data. The code is MIT (`LICENSE`). What you build on it is yours: rename it, change the look, and license your own code as you choose. Questions and fixes to the starter itself: [github.com/OnlyWorlds/event-starter](https://github.com/OnlyWorlds/event-starter).
+OnlyWorlds made this starter for its workshops and anyone else building on world data. The code is MIT (`LICENSE`). What you build on it is yours: rename it, change the look, and license your own code as you choose. Questions and fixes to the starter itself: [github.com/OnlyWorlds/event-starter](https://github.com/OnlyWorlds/event-starter). What we ask at the door, and what you can expect: the [code of conduct](https://github.com/OnlyWorlds/OnlyWorlds/blob/main/CODE_OF_CONDUCT.md).
