@@ -12,7 +12,10 @@ This is a small web page (Vite, TypeScript, no framework) that reads an OnlyWorl
   For a page that only reads, its parts on reading and on the server's answers are the ones you need;
   writes, accounts, files and lenses can wait until you build them.
 - `node_modules/@onlyworlds/sdk/SCHEMA.md`: the 22 element types, every field, what each link points at.
-  Look a type up when you use it; it is a reference, not a read-through.
+  Look a type up when you use it; it is a reference, not a read-through. For code, the SDK answers the
+  same questions so you never parse this file: `fieldLabel(name)` gives a field's label,
+  `fieldDescription(type, field)` the standard's sentence for it, and `linkFields(a, b)` every link
+  field that joins two types, with the end it is written on.
 
 ## The rules this starter keeps
 
