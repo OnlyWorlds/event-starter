@@ -15,7 +15,8 @@ This is a small web page (Vite, TypeScript, no framework) that reads an OnlyWorl
   Look a type up when you use it; it is a reference, not a read-through. For code, the SDK answers the
   same questions so you never parse this file: `fieldLabel(name)` gives a field's label,
   `fieldDescription(type, field)` the standard's sentence for it, and `linkFields(a, b)` every link
-  field that joins two types, with the end it is written on.
+  field that joins two types, with the end it is written on. `linkPhrase(type, field)` gives the
+  short words for each end of a link ("born at" from the Character, "birthplace of" from the Location).
 
 ## The rules this starter keeps
 
