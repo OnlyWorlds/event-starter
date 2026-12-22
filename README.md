@@ -26,7 +26,9 @@ The page keeps the key only in that tab's memory: a reload goes back to the demo
 VITE_OW_READ_KEY=ow_r_your_key_here
 ```
 
-Only ever a read key. Anyone who opens a web page can read every key in it, and a read key can only read. The build refuses a write key (`ow_w_`), a seat secret (`ow_s_`) or an account token (`ow_a_`). `.env.local` is not committed.
+Only ever a read key. Anyone who opens a web page can read every key in it, and a read key can only read. It reads the elements you hid too, so build one in only for a world where you hid nothing. The build refuses a write key (`ow_w_`), a seat secret (`ow_s_`) or an account token (`ow_a_`). `.env.local` is not committed.
+
+For a page strangers open, there is a way with no key: make the world public on onlyworlds.com and in `src/world.ts` give `new OwV2Client` a `world: '<world id>'` in place of `apiKey` and `apiPin`. It is served as the public sees it, without what you hid.
 
 ## Make it yours
 
