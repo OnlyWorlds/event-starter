@@ -24,6 +24,8 @@ This is a small web page (Vite, TypeScript, no framework) that reads an OnlyWorl
   (`ow_r_`): typed in at run time, or built in through `VITE_OW_READ_KEY`. Never put a write key
   (`ow_w_`), a seat secret (`ow_s_`), an account token (`ow_a_`) or a PIN in code, in `.env` files the
   build reads, or in storage. The build refuses a page that holds one (`vite.config.ts`, `noSecrets`).
+  A read key also reads the elements its owner hid: for a page strangers open, use a public world and no key
+  (`world: '<world id>'` in place of `apiKey` and `apiPin` in `src/world.ts`).
 - **Writes** need a write key and a PIN, so they belong on a server or in a script, not in this page.
   For a tool that writes, give it an agent seat (the SDK's README, "Your own world").
 - **Your tool's own data** on an element goes in fields named `x_<yourtool>_…`; any other unknown
