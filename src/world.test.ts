@@ -101,6 +101,11 @@ describe('World', () => {
       await new World(DEMO_KEY, undefined, demo.f).info();
       await new World(DEMO_KEY, undefined, demo.f).info();
       expect(demo.calls).toHaveLength(1);
+      // The other demo world answers at the same addresses, and is never the first one's answer.
+      const other = fakeServer(() => json({ id: 'h', name: 'Hyperion' }));
+      expect((await new World('0000000000', undefined, other.f).info()).name).toBe('Hyperion');
+      expect((await new World(DEMO_KEY, undefined, demo.f).info()).name).toBe('Moppetopia');
+      expect([demo.calls.length, other.calls.length]).toEqual([1, 1]);
       const mine = fakeServer(() => json({ id: 'w2', name: 'Mine' }));
       await new World(READ_KEY, undefined, mine.f).info();
       await new World(READ_KEY, undefined, mine.f).info();

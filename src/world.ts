@@ -117,13 +117,13 @@ function limitedFetch(base: typeof fetch): typeof fetch {
 /**
  * The demo world's answers, kept in this tab for DEMO_KEEP_MS so a page reloading on every save
  * does not spend the shared key's budget. Demo data is public; nothing read with your own key is
- * ever kept.
+ * ever kept. The key is part of each answer's name: both demo worlds are read at the same addresses.
  */
-function demoCache(base: typeof fetch): typeof fetch {
+function demoCache(base: typeof fetch, key: string): typeof fetch {
   return async (input, init) => {
     const url = String(input instanceof Request ? input.url : input);
     const method = (init?.method ?? 'GET').toUpperCase();
-    const slot = `demo:${url}`;
+    const slot = `demo:${key}:${url}`;
     if (method === 'GET') {
       try {
         const kept = JSON.parse(sessionStorage.getItem(slot) ?? 'null') as { at: number; body: string } | null;
@@ -177,7 +177,7 @@ export class World {
       baseUrl: API_BASE,
       client: TOOL_NAME,
       pageSize: PAGE_SIZE,
-      fetch: this.demo ? demoCache(limited) : limited,
+      fetch: this.demo ? demoCache(limited, key.trim()) : limited,
     });
   }
 
